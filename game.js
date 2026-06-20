@@ -105,6 +105,7 @@
     ball.dx = 0;
     ball.dy = 0;
     ball.stuck = true;
+    gameState.phase = 'idle';
   }
 
   function update() {
@@ -138,7 +139,6 @@
         return;
       }
       resetBall();
-      gameState.phase = 'idle';
       updateHUD();
       return;
     }
@@ -146,16 +146,20 @@
     if (
       ball.dy > 0 &&
       ball.y + ball.radius >= paddle.y &&
-      ball.y + ball.radius <= paddle.y + paddle.h + ball.speed &&
-      ball.x >= paddle.x - ball.radius &&
-      ball.x <= paddle.x + paddle.w + ball.radius
+      ball.y - ball.radius <= paddle.y + paddle.h &&
+      ball.x + ball.radius > paddle.x &&
+      ball.x - ball.radius < paddle.x + paddle.w
     ) {
       ball.y = paddle.y - ball.radius;
-      var hitPos = (ball.x - paddle.x) / paddle.w;
-      hitPos = Math.max(0, Math.min(1, hitPos));
-      var angle = -Math.PI / 2 + (hitPos - 0.5) * (Math.PI * 0.7);
-      ball.dx = ball.speed * Math.cos(angle);
-      ball.dy = ball.speed * Math.sin(angle);
+      ball.dy = -Math.abs(ball.dy);
+      var hitOffset = (ball.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2);
+      hitOffset = Math.max(-1, Math.min(1, hitOffset));
+      ball.dx += hitOffset * 3.5;
+      var currentSpeed = Math.sqrt(ball.dx * ball.dx + ball.dy * ball.dy);
+      if (currentSpeed > 0) {
+        ball.dx = (ball.dx / currentSpeed) * ball.speed;
+        ball.dy = (ball.dy / currentSpeed) * ball.speed;
+      }
       if (ball.dy > -1) ball.dy = -1;
     }
 
