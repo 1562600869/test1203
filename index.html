@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>弹球游戏</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-wrapper">
+    <div id="hud">
+      <div id="hud-score">得分: <span id="score">0</span></div>
+      <div id="hud-time">时间: <span id="timer">0.00</span>s</div>
+      <div id="hud-lives">生命: <span id="lives"></span></div>
+    </div>
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+    <div id="overlay" class="hidden">
+      <div id="overlay-box">
+        <h2 id="overlay-title"></h2>
+        <p id="overlay-msg"></p>
+        <p id="overlay-best" class="hidden"></p>
+        <button id="overlay-btn">再来一局</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
